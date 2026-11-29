@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Westermark tokens.
+   Near-black ink on an off-white page, one blue accent, and
+   green/amber/red reserved for status only — never decoration.
+   Change a value here and it changes everywhere.
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink: #0a0a0a;
+  --color-ink-70: #4a4a47;
+  --color-ink-50: #6f6f6a;
+  --color-ink-30: #9b9b95;
+
+  --color-page: #f7f7f6;
+  --color-surface: #ffffff;
+  --color-sunken: #f1f1ef;
+
+  --color-line: #e2e2de;
+  --color-line-soft: #ededea;
+
+  --color-accent: #1f4fd8;
+  --color-accent-ink: #1a43b8;
+  --color-accent-wash: #edf1ff;
+
+  --color-ok: #15713f;
+  --color-ok-wash: #e9f4ed;
+  --color-warn: #8a5a00;
+  --color-warn-wash: #fbf2e0;
+  --color-bad: #a8201c;
+  --color-bad-wash: #fbebe9;
+
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv05" 1, "cv08" 1, "ss03" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Numbers in tables and tiles must not shift width as they change. */
+  table,
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+
+  ::selection {
+    background: var(--color-accent-wash);
+  }
+}
+
+@layer components {
+  /* The small all-caps label used above every block of data. */
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-ink-50);
+  }
+
+  .panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  .hairline-grid > * + * {
+    border-top: 1px solid var(--color-line-soft);
+  }
+}

@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+.env
+.env.local
+.env*.local
+
+storage/imports/*
+!storage/imports/.gitkeep
+storage/exports/*
+!storage/exports/.gitkeep
+
+.DS_Store
+*.log
+
+# filled-in copies of the env templates
+.env.vercel
